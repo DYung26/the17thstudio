@@ -41,5 +41,15 @@
         "ignores": []
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["test/**/*.js"],
+      "plugins": ["chai-friendly"],
+      "rules": {
+        "no-unused-expressions": "off",
+        "chai-friendly/no-unused-expressions": "error"
+      }
+    }
+  ]
 }
