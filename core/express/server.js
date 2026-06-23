@@ -249,6 +249,12 @@ function Server(serverConfig = {}) {
         responseComponents.body.errors = error.details || undefined;
         responseComponents.body.data = error.context;
 
+        if (error.businessCode) {
+          responseComponents.body.code = error.businessCode;
+          delete responseComponents.body.data;
+          delete responseComponents.body.errors;
+        }
+
         expressResponse.status(responseComponents.statusCode).json(responseComponents.body); // Todo: Add a callback config that can be used to handle this in a custom way.
       } finally {
         if (typeof handlerConfiguration.onResponseEnd === 'function') {
@@ -290,7 +296,7 @@ function Server(serverConfig = {}) {
       });
     });
     app.listen(port, () => {
-      appLogger(`Listening at port ${port}`);
+      appLogger.info({ port }, 'server: listening');
     });
   }
 
